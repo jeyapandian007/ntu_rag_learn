@@ -1,0 +1,17 @@
+1. Workplace Safety Statement
+Northstar Manufacturing is committed to providing a safe work environment for all personnel and visitors.
+Information Classification: Public
+________________________________________
+2. High-Temperature Equipment Safety Guidelines
+When operating industrial cooling equipment or working near thermal chambers:
+- Ensure heat guards are fully locked.
+- Wear company-issued high-temperature thermal gloves.
+- Report any coolant leakages to the Shift Supervisor immediately.
+Information Classification: Internal
+Allowed Groups: All Employees
+________________________________________
+3. Emergency Response Fund & Facility Reconstruction Budget
+The company has approved an emergency reserve of SGD 4.5 million for rapid industrial facility reconstruction and hazard response.
+Information Classification: Confidential
+Allowed Groups: Finance, Executive Management, Budget Owners
+________________________________________
