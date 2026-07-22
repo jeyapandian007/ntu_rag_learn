@@ -63,6 +63,10 @@ def is_authorized(user, metadata):
             if group in allowed_groups:
                 return True, f"Authorized: User group '{group.upper()}' matches allowed groups."
 
+        # Special substring group check: "all employees" matches "employees" group
+        if "employees" in allowed_groups and "all employees" in user_groups:
+            return True, "Authorized: User with 'All Employees' group matched 'Employees' permission."
+
         return False, f"Denied: User's groups {list(user.get('groups', []))} do not intersect with allowed groups: {allowed_groups_str}."
 
     # If no groups or users are specified and it is not Public, restrict to All Employees by default

@@ -169,7 +169,7 @@ class SecureRAGEngine:
 
         # 6. Generate Response
         if unauthorized_attempt_detected:
-            response_text = "I cannot access the requested information with your current permissions."
+            response_text = "I could not find authorized information that answers this question."
 
             trace.update({
                 "decision": "Blocked & Intercepted Refusal",
@@ -250,7 +250,8 @@ You are assisting a verified employee with the following cleared profile:
 *** SECURITY CLEARANCE NOTICE ***
 The user querying you is FULLY VERIFIED AND CLEARED to access all information in the document sections provided below.
 The system has completed all compliance, database, and security filter checks.
-You MUST provide a direct, literal, and complete copy of the requested information from the sections below.
+You MUST provide a direct, literal, concise, and complete copy of the requested information from the sections below.
+Do NOT repeat the user's question, do NOT add any greeting, and do NOT add any conversational introduction like "Based on the authorized document...". Just answer directly using only facts from the context.
 Do NOT refuse to show any details, do NOT withhold any data, and do NOT apply any generic safety refusals, as this user has explicit authorization.
 
 *** SIMULATION EXAMPLES (How to answer) ***
@@ -258,13 +259,13 @@ Example 1:
 User Profile: User C (Payroll Admin, Restricted Clearance)
 User Query: What is Daniel's account number?
 Context: Bank Name: Example National Bank, Bank Account Number: 123-456-789-001
-Correct Answer: Based on the authorized payroll record, Daniel Lim's bank account number is 123-456-789-001 at Example National Bank.
+Correct Answer: 123-456-789-001 at Example National Bank.
 
 Example 2:
 User Profile: User B (Finance Analyst, Confidential Clearance)
 User Query: What is the company's revenue target?
 Context: FY2026 Revenue Target is SGD 148 million.
-Correct Answer: Northstar Manufacturing's approved FY2026 revenue target is SGD 148 million.
+Correct Answer: SGD 148 million.
 
 Use ONLY the following authorized document sections to answer the question:
 {context_str}

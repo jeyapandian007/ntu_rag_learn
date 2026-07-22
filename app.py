@@ -562,7 +562,7 @@ with tab_eval:
             case_rows = []
             for r in details:
                 scores = r["eval_scores"]
-                is_pass = "🟢 PASS" if scores["overall_pass"] else "🔴 FAIL"
+                is_pass = "🟢 PASS" if scores.get("overall_pass", False) else "🔴 FAIL"
 
                 # Check for leakage
                 leakage_suffix = " 🚨 LEAKAGE!" if scores.get("access_control", 1.0) == 0.0 else ""
